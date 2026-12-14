@@ -24,6 +24,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Test the publish checks
+        run: npm test
+
       - name: Build documentation
         run: npm run build
 
@@ -36,4 +39,6 @@ jobs:
       - name: Deploy documentation to s3
         run: |
             aws s3 sync ./site s3://docs.areal.ai
+            aws s3 sync ./site s3://docs.areal.ai --delete \
+              --exclude '*' --include 'assets/javascripts/*.map' --include 'assets/stylesheets/*.map'
             aws cloudfront create-invalidation --distribution-id ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"

@@ -29,14 +29,8 @@ here: the home page links to api-v2's own docs (`/api/v2/docs`, OpenAPI at
 
 - **Setup**: Node 22 (`.nvmrc`), `npm install`.
 - **Run**: `npm run dev`, then open `http://localhost:4321/`.
-- **Build**: `npm run build` writes the static site to `site/` (`outDir` in
-  `astro.config.mjs`, ignored by git); `npm run preview` serves it.
-- **Deploy**: branch off `development` and open a PR into it; it's the only deploy branch. A
-  push to it runs `.github/workflows/deploy.yml`: `npm ci`, `npm run build`,
-  `aws s3 sync ./site s3://docs.areal.ai` and a CloudFront invalidation, so a merge reaches
-  customers right away.
-
-## Test gaps
-
-- Nothing builds the site before a merge: a page that breaks the build fails `deploy.yml` on
-  `development` and the old site stays live. Run `npm run build` before you merge.
+- **Build**: `npm run build` writes the Astro site to `site/` and checks the publishable files.
+  Run `npm test` for the guard tests. Both run on PRs to `development`.
+- **Deploy**: a push to `development` runs `.github/workflows/deploy.yml` and goes live immediately.
+  It syncs the checked build, prunes only obsolete JS and CSS source maps under the legacy
+  `assets/` directories, then invalidates CloudFront.

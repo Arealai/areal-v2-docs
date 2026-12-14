@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/check-site.mjs",
+    "test": "node --test scripts/check-site.test.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
