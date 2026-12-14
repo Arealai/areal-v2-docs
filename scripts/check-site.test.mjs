@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, win32 } from 'node:path';
 import test from 'node:test';
-import { checkSite } from './check-site.mjs';
+import { checkSite, isPublicPath } from './check-site.mjs';
 
 function site(t) {
   const dir = mkdtempSync(join(tmpdir(), 'docs-build-'));
@@ -47,3 +47,11 @@ for (const [name, content] of [
     assert.throws(() => checkSite(dir), /Embedded map or private key/);
   });
 }
+
+test('checks nested Windows build paths with the same rules as URL paths', () => {
+  assert.equal(isPublicPath(win32.join('_astro', 'app.js')), true);
+  assert.equal(isPublicPath(win32.join('processing', 'status', 'index.html')), true);
+  assert.equal(isPublicPath(win32.join('pagefind', 'fragment', 'page.pf_fragment')), true);
+  assert.equal(isPublicPath(win32.join('_astro', '.hidden.js')), false);
+  assert.equal(isPublicPath(win32.join('_astro', 'app.js.map')), false);
+});
