@@ -19,8 +19,8 @@ export function checkSite(root) {
         ![pages, assets, search, other].some(pattern => pattern.test(file))) {
       throw new Error('Unexpected public file: ' + file);
     }
-    if (/\.(?:js|css|html|json|svg)$/.test(file) &&
-        /sourceMappingURL=data:|-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----/.test(readFileSync(path, 'utf8'))) {
+    const embedded = /sourceMappingURL\s*=\s*data:|-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----/i;
+    if (embedded.test(readFileSync(path, 'utf8'))) {
       throw new Error('Embedded map or private key in ' + file);
     }
   }

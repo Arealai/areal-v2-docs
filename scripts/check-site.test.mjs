@@ -33,10 +33,17 @@ test('rejects links even with an allowed asset name', t => {
   assert.throws(() => checkSite(dir), /Unexpected public file/);
 });
 
-for (const content of ['//# sourceMappingURL=data:application/json,{}', '-----BEGIN PRIVATE KEY-----']) {
-  test('blocks embedded build data in JS: ' + content, t => {
+for (const [name, content] of [
+  ['_astro/app.js', '//# sourceMappingURL=data:application/json,{}'],
+  ['_astro/app.js', '//# sourceMappingURL=DATA:application/json,{}'],
+  ['_astro/app.css', '/*# sourceMappingURL = data:application/json,{} */'],
+  ['_astro/app.js', '-----BEGIN PRIVATE KEY-----'],
+  ['sitemap-12.xml', '-----BEGIN RSA PRIVATE KEY-----'],
+  ['favicon.png', '-----BEGIN PRIVATE KEY-----'],
+]) {
+  test('blocks embedded build data in ' + name + ' ' + content, t => {
     const dir = site(t);
-    writeFileSync(join(dir, '_astro/app.js'), content);
+    writeFileSync(join(dir, name), content);
     assert.throws(() => checkSite(dir), /Embedded map or private key/);
   });
 }
