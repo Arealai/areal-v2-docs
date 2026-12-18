@@ -1430,8 +1430,7 @@
               {
                 "enum": [
                   "always",
-                  "never",
-                  "on_change"
+                  "never"
                 ],
                 "type": "string"
               },
@@ -1439,6 +1438,7 @@
                 "type": "null"
               }
             ],
+            "description": "With 'always', the agent runs each time a document upload completes (Document Completion). If an Encompass field change, a sync, a pull or a MISMO save changes an ArealLoan value, Areal runs only the tasks that mention that value. The agent's starting condition runs first if it reads that value. With 'never' (the default), the agent runs only when started manually.",
             "title": "Autorun Condition"
           },
           "avatar_id": {
@@ -2309,10 +2309,10 @@
           },
           "autorun_condition": {
             "default": "never",
+            "description": "With 'always', the agent runs each time a document upload completes (Document Completion). If an Encompass field change, a sync, a pull or a MISMO save changes an ArealLoan value, Areal runs only the tasks that mention that value. The agent's starting condition runs first if it reads that value. With 'never' (the default), the agent runs only when started manually.",
             "enum": [
               "always",
-              "never",
-              "on_change"
+              "never"
             ],
             "title": "Autorun Condition",
             "type": "string"
