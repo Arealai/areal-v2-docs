@@ -319,7 +319,7 @@ key: &lt;api_key&gt;</code></pre>
   <tr><td><code>id</code></td><td>Agent id. Use it as <code>task_group_id</code>.</td></tr>
   <tr><td><code>name</code>, <code>description</code></td><td>Display name and description.</td></tr>
   <tr><td><code>avatar_id</code></td><td>Icon shown in the dashboard. Empty string if none.</td></tr>
-  <tr><td><code>autorun_condition</code></td><td><code>always</code>: runs automatically each time documents finish processing on a loan. <code>never</code>: runs only when triggered. See <a href="#edit-agent">Edit agent settings</a>.</td></tr>
+  <tr><td><code>autorun_condition</code></td><td>With <code>always</code>, the agent runs on Document Completion for every upload. When an ArealLoan value changes, only tasks that mention that value run. With <code>never</code> (the default), the agent runs only when started manually. See <a href="#edit-agent">Edit agent settings</a>.</td></tr>
   <tr><td><code>status</code></td><td>Overall status on this loan. See <a href="#agent-status-values">Status values</a>.</td></tr>
   <tr><td><code>last_run_at</code></td><td>Time of the most recent task result on this loan. Empty string if the agent has never run on it.</td></tr>
   <tr><td><code>tasks_total</code></td><td>Number of regular tasks, active or draft. The starting condition and post-run action are not counted.</td></tr>
@@ -602,7 +602,7 @@ key: &lt;api_key&gt;</code></pre>
   <tr><th style="width:24%">Body field</th><th>Description</th></tr>
   <tr><td><code>name</code></td><td>New name. Leave it out to keep the current name.</td></tr>
   <tr><td><code>description</code></td><td>New description. Leave it out to keep the current one. An empty string is ignored.</td></tr>
-  <tr><td><code>autorun_condition</code></td><td><code>always</code>: run automatically each time documents finish processing on a loan. <code>never</code>: run only when triggered by a user or the API. A third value, <code>on_change</code>, is reserved and doesn't trigger runs yet.</td></tr>
+  <tr><td><code>autorun_condition</code></td><td>With <code>always</code>, the agent runs each time a document upload completes (Document Completion). If an Encompass field change, a sync, a pull or a MISMO save changes an ArealLoan value, Areal runs only the tasks that mention that value. The agent's starting condition runs first if it reads that value. With <code>never</code> (the default), the agent runs only when started manually from the dashboard or through the API.</td></tr>
   <tr><td><code>avatar_id</code></td><td>Leave it out to keep the current icon, or send <code>null</code> to clear it.</td></tr>
 </table>
 <p>Returns the agent with its status on the given loan. <code>session_id</code> is required.</p>
@@ -653,7 +653,7 @@ key: &lt;api_key&gt;</code></pre>
   <tr><td>The starting condition didn't pass</td><td><code>skipped</code></td></tr>
   <tr><td>The starting condition couldn't run because of an error</td><td><code>failed</code>, with the error in <code>data.error</code></td></tr>
 </table>
-<p>The message is sent however the run started: automatically after documents finish processing, from the dashboard, or through the <a href="#run-task">run endpoints</a>. Running a single active task can also send it: when that task finishes and no other active task is <code>pending</code>, the agent's run is complete again, so Areal runs the post-run action (if there is one) and sends the message.</p>
+<p>The message is sent however the run started: automatically on Document Completion or when an ArealLoan value changes, from the dashboard, or through the <a href="#run-task">run endpoints</a>. Running a single active task can also send it: when that task finishes and no other active task is <code>pending</code>, the agent's run is complete again, so Areal runs the post-run action (if there is one) and sends the message.</p>
 
 <h3 id="webhook-payload">Payload</h3>
 <pre><code>{
