@@ -1,12 +1,13 @@
 ---
 title: Authentication
-description: Authenticate with JWT cookies, bearer tokens, API keys, and MFA.
+description: Authenticate with JWT cookies, bearer tokens, API keys, OAuth 2.0 client credentials, and MFA.
 ---
 
 import { Code, TabItem, Tabs } from '@astrojs/starlight/components';
 import auth_python_login from '../../code_samples/auth/python/login.py?raw';
 import auth_csharp_login from '../../code_samples/auth/csharp/login.cs?raw';
 import auth_java_login from '../../code_samples/auth/java/login.java?raw';
+import auth_python_client_credentials from '../../code_samples/auth/python/client_credentials.py?raw';
 import auth_javascript_api_key from '../../code_samples/auth/javascript/api_key.js?raw';
 
 Areal API support multiple authentication mechanisms:
@@ -14,6 +15,7 @@ Areal API support multiple authentication mechanisms:
 - **JWT over cookies**   (recommended)
 - **JWT over Bearer**
 - **ApiKey over headers** (on-demand)
+- **OAuth 2.0 client credentials** (on-demand)
 - **MFA over Authenticator App** (Google Authenticator, PingID, Authy, etc.)
 
 ## Authentication Flow
@@ -82,6 +84,24 @@ Use an API key for scripts and service-to-service calls (no login cookies). Send
     <Code code={auth_javascript_api_key} lang="js" title="API Key" />
   </TabItem>
 </Tabs>
+
+## OAuth 2.0 Client Credentials
+
+For systems that expect OAuth 2.0 for server-to-server calls (ServiceNow, for example). An API key does the same job with fewer steps.
+
+Areal gives you a **client ID**, a **client secret**, a **token URL** and an **audience**, one set per environment.
+
+1. Request a token from the token URL with `grant_type=client_credentials`, your client ID and secret, and the `audience`. The `audience` is required and ends with a slash.
+2. Send it on every request: `Authorization: Bearer <access_token>`.
+3. **Reuse the token until it expires** (`expires_in`, in seconds), then request a new one. Do not request a token for every call: token requests are limited.
+
+<Tabs>
+  <TabItem label="Python">
+    <Code code={auth_python_client_credentials} lang="python" title="Client credentials" />
+  </TabItem>
+</Tabs>
+
+The token has the same access as the Areal user your client is registered to. A `401` means the token expired, belongs to another environment, or your client was revoked.
 
 ## Security Highlights
 
